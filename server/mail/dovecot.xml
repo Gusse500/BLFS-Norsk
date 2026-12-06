@@ -151,6 +151,7 @@ useradd -c "Dovecot login user" -d /dev/null -u 43 \
 <screen revision="sysv"><userinput>./configure --prefix=/usr                          \
             --sysconfdir=/etc                      \
             --localstatedir=/var                   \
+            --without-lua                          \
             --with-systemd=no                      \
             --docdir=/usr/share/doc/dovecot-&dovecot-version;  \
             --disable-static                       \
@@ -160,6 +161,7 @@ make</userinput></screen>
 <screen revision="systemd"><userinput>./configure --prefix=/usr                          \
             --sysconfdir=/etc                      \
             --localstatedir=/var                   \
+            --without-lua                          \
             --docdir=/usr/share/doc/dovecot-&dovecot-version;  \
             --disable-static                       \
             CXX="g++ -std=gnu++17"                 &amp;&amp;
@@ -192,6 +194,13 @@ make</userinput></screen>
     </para>
 
     <para>
+      <parameter>--without-lua</parameter>: forhindrer en feil hvis
+      <xref linkend='lua'/> er installert, fordi denne versjonen av
+      <application>dovecot</application> er kun kompatibel med lua-5.4
+      eller tidligere.
+    </para>
+
+    <para>
       <option>--with-ldap</option>: Denne bryteren aktiverer
       <application>OpenLDAP</application> støtte for autentisering.
     </para>
@@ -209,12 +218,6 @@ make</userinput></screen>
     <para>
       <option>--with-sqlite</option>: Denne bryteren aktiverer
       <application>SQLite</application> databasestøtte.
-    </para>
-
-    <para>
-      <option>--with-lua=no</option>:: Denne bryteren aktiverer
-      <application>Lua</application> programtilleggstøtte. Dette inkluderer
-      et programtillegg for e-post og push varsling.
     </para>
 
   </sect2>
