@@ -6,10 +6,10 @@
 
   <!ENTITY nodejs-download-http "https://nodejs.org/dist/v&nodejs-version;/node-v&nodejs-version;.tar.xz">
   <!ENTITY nodejs-download-ftp  " ">
-  <!ENTITY nodejs-md5sum        "f96e54dba933e3b370b89dde700c8203">
+  <!ENTITY nodejs-md5sum        "360e09a435dd5e52d27600dfa4453455">
   <!ENTITY nodejs-size          "61 MB">
-  <!ENTITY nodejs-buildsize     "2.0 GB (med tester)">
-  <!ENTITY nodejs-time          "19 SBU (legg til 5.0 SBU for tester: begge bruker
+  <!ENTITY nodejs-buildsize     "1.9 GB (med tester)">
+  <!ENTITY nodejs-time          "19 SBU (legg til 4.4 SBU for tester: begge bruker
                                  parallellisme=8 og 8 CPUer, deler av
                                  testene vil bruke alle tilgjengelige CPUer)">
 ]>
@@ -67,7 +67,7 @@
         </para>
       </listitem>
     </itemizedlist>
-
+<!--
     <bridgehead renderas="sect3">Ytterligere Nedlastinger</bridgehead>
     <itemizedlist spacing="compact">
       <listitem>
@@ -77,7 +77,7 @@
         </para>
       </listitem>
     </itemizedlist>
-
+-->
     <bridgehead renderas="sect3">Node.js Avhengigheter</bridgehead>
 
     <bridgehead renderas="sect4">Påkrevd</bridgehead>
@@ -110,10 +110,13 @@
     <title>Installasjon av Node.js</title>
 
     <para>
-      Først, fiks byggingen av denne pakken med icu-79.1:
+      Bruk en sed for å forhindre at den medfølgende kopien av simdutf kobles til
+      node i tillegg til systemkopien, som får noden til å krasje.
+      Utelat denne seden hvis du fjerner --shared-simdutf.
     </para>
 
-    <screen><userinput remap="pre">patch -Np1 -d deps/v8 &lt; ../node-v&nodejs-version;-icu4c-79_fix-1.patch</userinput></screen>
+    <screen><userinput remap="pre">sed -i '/simdutf.gyp:simdutf/d' deps/ada/ada.gyp</userinput></screen>
+<!--    <screen><userinput remap="pre">patch -Np1 -d deps/v8 &lt; ../node-v&nodejs-version;-icu4c-79_fix-1.patch</userinput></screen>-->
 
     <para>
       Bygg <application>Node.js</application> ved å kjøre følgende
@@ -133,7 +136,10 @@ make</userinput></screen>
 
     <para>
       For å teste resultatene, utsted: <command>make test-only</command>.
-      En test, test-snapshot-reproducible.js, er kjent for å feile.
+      To testfeil (test-intl og test-datetime-change-notify) kommer fra
+      lokalitetsdata. ICU 79s nyere CLDR (Unicode Common Locale Data Repository)
+      data formaterer datoer og tidssonenavn annerledes enn ICU 78.3 som
+      Nodes tester forventer.
 <!--      Av over 4600 tester er det kjent at omtrent 10 i den «parallelle» 
       testpakken mislykkes. Noen feil skyldes antagelser om avhengige pakker som 
       icu og nghttp2 versjoner som er eldre enn det som er i BLFS. Merk også at 
