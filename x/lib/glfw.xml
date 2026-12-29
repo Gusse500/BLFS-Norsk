@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sect1 PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
+   "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd" [
+  <!ENTITY % general-entities SYSTEM "../../general.ent">
+  %general-entities;
+
+  <!ENTITY glfw-download-http "https://github.com/glfw/glfw/archive/&glfw-version;/glfw-&glfw-version;.tar.gz">
+  <!ENTITY glfw-download-ftp  " ">
+  <!ENTITY glfw-md5sum        "f76a94bfe5602921913007fe12d38472">
+  <!ENTITY glfw-size          "893 KB">
+  <!ENTITY glfw-buildsize     "14 MB">
+  <!ENTITY glfw-time          "less than 0.1 SBU">
+]>
+
+<sect1 id="glfw" xreflabel="glfw-&glfw-version;">
+  <?dbhtml filename="glfw.html"?>
+
+
+  <title>GLFW-&glfw-version;</title>
+
+  <indexterm zone="glfw">
+    <primary sortas="a-glfw">glfw</primary>
+  </indexterm>
+
+  <sect2 role="package">
+    <title>Introduksjon til GLFW</title>
+
+    <para>
+      <application>GLFW</application> er en åpen kildekode, multiplattform
+      bibliotek for OpenGL, OpenGL ES og Vulkan utvikling på skrivebordet.
+      Det gir et enkelt API for å lage vinduer, kontekster og overflater,
+      motta innspill og arrangementer.
+    </para>
+
+    &lfs131_checked;
+
+    <bridgehead renderas="sect3">Pakkeinformasjon</bridgehead>
+    <itemizedlist spacing="compact">
+      <listitem>
+        <para>
+          Nedlasting (HTTP): <ulink url="&glfw-download-http;"/>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          Nedlasting (FTP): <ulink url="&glfw-download-ftp;"/>
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          Nedlasting MD5 sum: &glfw-md5sum;
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          Nedlastingsstørrelse: &glfw-size;
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          Estimert diskplass som kreves: &glfw-buildsize;
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          Estimert byggetid: &glfw-time;
+        </para>
+      </listitem>
+    </itemizedlist>
+
+    <bridgehead renderas="sect3">GLFW Avhengigheter</bridgehead>
+
+    <bridgehead renderas="sect4">Påkrevd</bridgehead>
+    <para role="required">
+      <xref linkend="cmake"/>,
+      <xref linkend="libxkbcommon"/>,
+      og minst en av <xref linkend="wayland-protocols"/>
+      eller <xref linkend="xorg7-lib"/>
+    </para>
+
+    <bridgehead renderas="sect4">Valgfri</bridgehead>
+    <para role="optional">
+      <xref linkend="doxygen"/>
+    </para>
+
+  </sect2>
+
+  <sect2 role="installation">
+    <title>Installasjon av GLFW</title>
+
+    <para>
+      Installer <application>GLFW</application> ved å kjøre følgende
+      kommandoer:
+    </para>
+
+<screen><userinput>mkdir build &amp;&amp;
+cd    build &amp;&amp;
+
+cmake -D CMAKE_INSTALL_PREFIX=/usr                      \
+      -D CMAKE_INSTALL_DOCDIR=/usr/share/doc/glfw-&glfw-version; \
+      -D CMAKE_BUILD_TYPE=release                       \
+      -D BUILD_SHARED_LIBS=ON                           \
+      -D GLFW_BUILD_EXAMPLES=OFF                        \
+      -D GLFW_BUILD_TESTS=OFF                           \
+      -W no-author -G Ninja ..                          &amp;&amp;
+ninja</userinput></screen>
+
+    <para>
+      Tester kan bygges ved å sende
+      <parameter>-D GLFW_BUILD_TESTS=ON</parameter> til cmake, men de trenger
+      å kjøres en etter en fra mappen
+      <filename class='directory'>tests</filename>, i en grafisk
+      miljø. Hver test må drepes med <userinput>^C</userinput>.
+    </para>
+
+    <para>
+      Nå, som <systemitem class="username">root</systemitem> bruker:
+    </para>
+
+<screen role="root"><userinput>ninja install</userinput></screen>
+
+  </sect2>
+
+  <sect2 role="commands">
+    <title>Parameterforklaringer</title>
+
+    <para>
+      <parameter>-D CMAKE_BUILD_TYPE=Release</parameter>: Angi en byggetype
+      egnet for stabile utgivelser av pakken, som standard kan
+      produsere uoptimaliserte binærfiler.
+    </para>
+
+    <para>
+      <parameter>-D BUILD_SHARED_LIBS=ON</parameter>: Produserer
+      <filename class='libraryfile'>libglfw</filename> som et
+      delt bibliotek, og forhindrer generering av et statisk bibliotek.
+    </para>
+
+    <para>
+      <parameter>-D GLFW_BUILD_EXAMPLES=OFF</parameter>: Denne bryteren deaktiverer
+      bygging og installering eksempelprogrammene.
+    </para>
+
+    <para>
+      <parameter>-D GLFW_BUILD_TESTS=OFF</parameter>: Denne bryteren deaktiverer
+      bygging og installering testprogrammene.
+    </para>
+
+  </sect2>
+
+  <sect2 role="content">
+    <title>Innhold</title>
+
+    <segmentedlist>
+      <segtitle>Installerte Programmer</segtitle>
+      <segtitle>Installert Bibliotek</segtitle>
+      <segtitle>Installerte Mapper</segtitle>
+
+      <seglistitem>
+        <seg>
+          Ingen
+        </seg>
+        <seg>
+          libglfw.so
+        </seg>
+        <seg>
+          /usr/include/GLFW,
+          /usr/lib/cmake/glfw3, og
+          /usr/share/doc/glfw-&glfw-version;
+        </seg>
+      </seglistitem>
+    </segmentedlist>
+
+    <variablelist>
+      <bridgehead renderas="sect3">Korte Beskrivelser</bridgehead>
+      <?dbfo list-presentation="list"?>
+      <?dbhtml list-presentation="table"?>
+
+      <varlistentry id="libglfw">
+        <term><filename class="libraryfile">libglfw.so</filename></term>
+        <listitem>
+          <para>
+            inneholder GLFW API funksjoner
+          </para>
+          <indexterm zone="glfw libglfw">
+            <primary sortas="c-libglfw">libglfw.so</primary>
+          </indexterm>
+        </listitem>
+      </varlistentry>
+
+    </variablelist>
+
+  </sect2>
+
+</sect1>
